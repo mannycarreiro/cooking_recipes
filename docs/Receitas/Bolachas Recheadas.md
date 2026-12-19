@@ -1,20 +1,11 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - doces
 ---
 
-
 # Bolachas Recheadas
 
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 * 1Kg Farinha com fermento
 * 250 gr de acucar
@@ -22,9 +13,7 @@ tags:
 * 4 ovos
 * 1 pacote de natas (200ml)
 
-<br>
-
-## **Preparação**
+## Preparação
 
 1. Misturar tudo com as maos ate ficar tudo ligado.
 2. Esticar a massa e cortar com um copo

@@ -1,9 +1,4 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - bolos
 ---
@@ -12,17 +7,11 @@ tags:
 
 > ▶️[Sabor dos Açores](https://www.youtube.com/watch?v=KemeF2bQp-8) 📽️
 
-<hr>
-
-<br>
-
-
-## **Ingredientes**
-
+## Ingredientes
 
 ### Bolo 🍰
 
-* 2 Copos de Farinha (sem fermento) 
+* 2 Copos de Farinha (sem fermento)
 * 1 Copo e meio de óleo
 * 2 Copos de Açúcar
 * 2 Copos de Cenoura Crua ralada
@@ -33,7 +22,7 @@ tags:
 * 2 Colheres de chá de fermento para bolos
 * 2 Colheres de chá de Bicarbonato de Sódio
 
-### Cobertura 
+### Cobertura
 
 * 1 copo e meio de açúcar confeiteiro
 * 2 rodelas de ananás picadas
@@ -41,9 +30,7 @@ tags:
 * 1 barra de queijo Philadelphia (150gr)
 * 1 colher de sopa de baunilha
 
-<br>
-
-## **Preparação**
+## Preparação
 
 ### Bolo
 
@@ -61,5 +48,3 @@ tags:
 * Bater o açúcar, a manteiga e o queijo
 * Juntar a baunilha e o ananás
 * Forrar o bolo quando estiver frio ❄️
-
-<br>

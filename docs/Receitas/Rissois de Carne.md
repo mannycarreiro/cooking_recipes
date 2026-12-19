@@ -1,20 +1,11 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - aperitivos
 ---
 
-
 # Rissois de Carne
 
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 ### Recheio
 
@@ -26,17 +17,12 @@ tags:
 * 1 pitada de sal
 * 1 cebola grande ou 2 cebolas pequenas
 
-<br>
-
 ### Molho Bechamel
 
 * 1 chávena de leite
-* 2 colheres de sopa de farinha Maizena.	
-
+* 2 colheres de sopa de farinha Maizena.
 
 Combinar os dois ingredientes em lume medio, ate engrossar.
-
-<br>
 
 ### Recheio
 * 2 chávenas de farinha
@@ -45,12 +31,7 @@ Combinar os dois ingredientes em lume medio, ate engrossar.
 * 1 chávena de agua
 * 1 quarto de um pacote de manteiga de vaca
 
-<br>
-
-
-## **Preparação**
-
-<br>
+## Preparação
 
 ### Recheio
 
@@ -60,8 +41,6 @@ Combinar os dois ingredientes em lume medio, ate engrossar.
 * Numa panela a parte, picar 1-2 cebolas conforme o tamanho da cebola
 * Adicione o molho que restou da cozedura da carne com a cebola picada com um pouco de azeite
 * Depois da cebola estar cozida, juntar a carne moída e o molho bechamel
-
-<br>
 
 ### Massa
 

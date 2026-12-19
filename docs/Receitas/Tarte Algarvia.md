@@ -1,21 +1,11 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - tartes
 ---
 
 # Tarte Algarvia
 
-<hr>
-
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 ### Base
 
@@ -26,7 +16,6 @@ tags:
 
 Deixar em repouso em bola durante 15min
 
-
 ### Recheio
 
 * 100gr de amêndoa ralada
@@ -35,10 +24,7 @@ Deixar em repouso em bola durante 15min
 * 150ml água
 * 400gr açúcar
 
-
-<br>
-
-## **Preparação**
+## Preparação
 
 ## Recheio
 
@@ -49,6 +35,3 @@ Deixar em repouso em bola durante 15min
 5. Por o recheio na tarteira e polvilhar com açúcar.
 
 Cozer a tarte a 180º F
-
-<br>
-

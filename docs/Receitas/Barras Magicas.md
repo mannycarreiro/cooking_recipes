@@ -1,23 +1,13 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - doces
 ---
 
-
 # Barras Magicas (Magic Bars)
-
 
 > Receita de Leonor Santos [Sabor dos Açores](https://www.youtube.com/watch?v=grJYnsbY2t8) 📽️
 
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 ### Base
 
@@ -33,10 +23,7 @@ tags:
 * 1 lata (370 gr) de leite condensado
 * 200 gr de amêndoas torradas (opcional)
 
-
-<br>
-
-## **Preparação**
+## Preparação
 
 * Forrar com papel vegetal uma forma de 24 x 36 cm
 * Esmagar os cereais com as maos ate ficar bem moído.

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{#- Recipe pages: back link + category eyebrow above the title, and a
+    "keep screen on" control (shown by JS only where Wake Lock exists). -#}
+
+{% block content %}
+  {%- if recipe_category %}
+  <div class="recipe-top">
+    <a class="recipe-back" href="{{ nav.homepage.url | url }}">
+      {% include ".icons/material/arrow-left.svg" %}
+      <span>Todas as receitas</span>
+    </a>
+    <a class="recipe-eyebrow cat--{{ recipe_category.slug }}"
+       href="{{ nav.homepage.url | url }}#{{ recipe_category.slug }}">
+      {% include ".icons/" ~ recipe_category.icon ~ ".svg" %}
+      <span>{{ recipe_category.label }}</span>
+    </a>
+  </div>
+  {{ super() }}
+  <button class="wake-toggle" type="button" aria-pressed="false" hidden>
+    {% include ".icons/material/chef-hat.svg" %}
+    <span>Manter ecrã ligado</span>
+  </button>
+  {%- else %}
+  {{ super() }}
+  {%- endif %}
+{% endblock %}

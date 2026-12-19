@@ -1,23 +1,13 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
-  - Pudins e outros
+  - pudins
 ---
 
 # Pudim de Feijão Branco (Leonor Santos)
 
 > ▶️[Sabor dos Açores](https://www.youtube.com/watch?v=BJa31HVvMi4) 📽️
 
-<hr>
-
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 * 1 calice de vinho do Porto
 * 125gr de manteiga
@@ -30,9 +20,7 @@ tags:
 * Sal (qb)
 * Açúcar confeiteiro para polvilhar
 
-<br>
-
-## **Preparação**
+## Preparação
 
 1. Escorrer o feijão
 2. Numa panela ao lume, juntar o açucar, a água do feijão, 1 pitada de sal e os 2 paus de canela
@@ -46,5 +34,3 @@ tags:
 10. Pôr a mistura na tarteira (já forrada com a massa folhada)
 11. Vai ao forno por 325 Graus F (165-170 C) por mais ou menos 1 hora, 1 e 15 minutos
 12. Polvilhar com açúcar confeiteiro
-
-<br>

@@ -1,24 +1,13 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - bolos
 ---
 
 # Bolo de Ananás (Mariazinha)
 
-<hr>
+## Ingredientes
 
-<br>
-
-
-## **Ingredientes**
-
-
-### Bolo ###
+### Bolo
 * 2 Latas de Ananas (12 oz cada uma) picados muito miúdo.
 * 2 copos de farinha
 * 1 copo de açúcar
@@ -28,24 +17,18 @@ tags:
 * 1 colher de sopa de manteiga ou margarina
 * 1 colher de sopa de baunilha
 
-### Calda ###
+### Calda
 * 1 lata de Leite Condensado
 * 1 Colher de sopa de manteiga
 * 1 Colher de sopa de Açúcar
 
+## Preparação
 
-<br>
-
-## **Preparação**
-
-### Bolo ###
+### Bolo
 1. Bater os ingredientes liquidos
 2. Adicionar aos poucos a farinha, batendo sempre
 3. Vai ao forno num tabuleiro untado com manteiga +/- por 40 mins
 
-
-### Calda ###
+### Calda
 * Combinar os ingredientes todos ao lume ate ferver a lata de leite condensado.
 * Por em cima do bolo ainda quente, depois de fazer buracos com um palito.
-
-<br>

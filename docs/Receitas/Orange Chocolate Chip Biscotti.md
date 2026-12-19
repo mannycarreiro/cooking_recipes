@@ -1,20 +1,11 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - doces
 ---
 
-
 # Orange Chocolate Chip Biscotti
 
-<br>
-
-
-## **Ingredients**
+## Ingredients
 
 * 1/2 a cup of butter
 * 1 and 3/4 of a cup of all purpose flour
@@ -26,10 +17,7 @@ tags:
 * 1 tsp vanilla extract
 * zest of 1 orange
 
-
-<br>
-
-## **Preparation**
+## Preparation
 
 * Melt the butter in the microwave (1 minute) and set side to cool down while preparing the rest of the recipe
 * Mix all the dry ingredients (Except for the sugar) in a medium size bowl (flour, almonds,chocolate chips, baking powder)

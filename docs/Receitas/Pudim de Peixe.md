@@ -1,20 +1,11 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - peixe
 ---
 
-
 # Pudim de Peixe
 
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 * 4 Paposecos
 * 4 Latas de Atum Pequenas
@@ -30,11 +21,9 @@ tags:
 * 1/2 lata de ervilha (200/2)
 * 4 ovos
 
-<br>
-
-## **Preparação**
+## Preparação
 1. Picar o pao no processador e adicionar o leite quente.
-2. Cozer a cenoura picada 
+2. Cozer a cenoura picada
 3. Cozer as batatas picadas
 4. Refogar a cebola com o alho (num fio de azeite e oleo)
 5. Adicionar a calda de tomate, massa de pimentao, o pao demolhado no leite, atum, .... o resto dos ingredientes.

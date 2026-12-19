@@ -2,29 +2,45 @@ site_name: Cooking & Baking Recipes | Receitas de Culinária
 site_url: https://recipes.sousaca.com
 theme:
   name: material
-  language: en
+  custom_dir: overrides
+  language: pt
+  font: false # system font stack (SF on Apple devices), set in extra.css
   icon:
-    tag:
-      doces: material/cake
-      bolos: simple/cakephp
     logo: material/food
   palette:
-    accent: light green
-    primary: black
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Seguir o sistema
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
   features:
-    - navigation.prune
-    - toc.integrate
+    - search.highlight
+hooks:
+  - hooks/recipes.py
 plugins:
-  - search
+  - search:
+      lang: [pt, en]
   - exclude-search:
       exclude:
         - templates/template_v1.md
-  - tags:
-      tags_file: index.md
 extra_css:
   - stylesheets/extra.css
+extra_javascript:
+  - javascripts/recipes.js
 extra:
-  tags:
-    doces: doces
-    bolos: bolos
   generator: false

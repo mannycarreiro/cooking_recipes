@@ -1,21 +1,11 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - tartes
 ---
 
 # Tarte de Natas
 
-<hr>
-
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 ### Base
 
@@ -25,17 +15,13 @@ tags:
 
 Deixar em repouso em bola durante 15min
 
-
 ### Creme
 
 * 3 pacotes de natas
 * 6+9 colheres de acucar
 * 6 ovos
 
-
-<br>
-
-## **Preparação**
+## Preparação
 
 ### Base
 
@@ -49,6 +35,3 @@ Deixar em repouso em bola durante 15min
 4. Por a tarte no forno por mais 15 a 20 minutos
 5. À parte bate-se 6 claras em castelo com 6 colheres de açúcar para ficar em ponto suspiro.
 6. Por o "suspiro" por cima da tarte às colheradas e vai ao forno para rosar os suspiros
-
-<br>
-

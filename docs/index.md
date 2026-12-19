@@ -1,12 +1,6 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
+template: home.html
 search:
   exclude: true
 ---
 # Manny's Recipes
-
-[TAGS]

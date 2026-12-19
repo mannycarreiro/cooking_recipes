@@ -1,23 +1,13 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
-  - Pudins e outros
+  - pudins
 ---
 
 # Pudim de Feijão Açoriano
 
-<hr>
-
 ![Pudim de Feijao Acoreano](./images/Pudim_Feijao_Acoreano.png)
 
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 * 400g Feijão branco cozido
 * 400g Açucar
@@ -32,9 +22,7 @@ tags:
 * q.b. Farinha p/ polvilhar
 * q.b. Margarina p/ untar
 
-<br>
-
-## **Preparação**
+## Preparação
 
 1. Pré-aquecer o forno a **180ºC**. Unte uma forma de tarte com manteiga e polvilhe com farinha e reserve.
 2. No copo coloque o feijão branco cozido e triture até ficar em puré, programando **30 seg/vel 5-7-10** progressivamente. Reservar.
@@ -45,5 +33,3 @@ tags:
 7. No copo limpo insira a borboleta. Coloque as claras e bata 2 min/vel 4.
 8. Envolva as claras com o preparado do pudim.
 9. Coloque o preparado na forma e leve ao forno a **180ºC** durante **1 hora** aproximadamente.
-
-<br>

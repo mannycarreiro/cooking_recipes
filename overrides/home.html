@@ -1,0 +1,58 @@
+{% extends "main.html" %}
+
+{#- Homepage: large title, search, category filter chips and recipe cards.
+    Data comes from hooks/recipes.py (recipe_groups, recipe_count). -#}
+
+{% block tabs %}{% endblock %}
+
+{% block content %}
+<div class="home">
+  <header class="home__hero">
+    <h1 class="home__title">{{ page.title }}</h1>
+    <p class="home__lede">{{ recipe_count }} receitas de culinária e pastelaria</p>
+    <label class="home__search" for="__search">
+      {% include ".icons/material/magnify.svg" %}
+      <span>Procurar receitas</span>
+    </label>
+  </header>
+
+  <nav class="chips" aria-label="Categorias">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">
+      Todas <span class="chip__count">{{ recipe_count }}</span>
+    </button>
+    {%- for group in recipe_groups %}
+    <button class="chip" type="button" data-filter="{{ group.slug }}" aria-pressed="false">
+      {{ group.label }} <span class="chip__count">{{ group.recipes | length }}</span>
+    </button>
+    {%- endfor %}
+  </nav>
+
+  {%- for group in recipe_groups %}
+  <section class="shelf" data-category="{{ group.slug }}" aria-labelledby="cat-{{ group.slug }}">
+    <h2 class="shelf__title" id="cat-{{ group.slug }}">{{ group.label }}</h2>
+    <ul class="cards" role="list">
+      {%- for recipe in group.recipes %}
+      <li>
+        <a class="card cat--{{ group.slug }}" href="{{ recipe.url | url }}">
+          <div class="card__media">
+            {%- if recipe.image %}
+            <img src="{{ recipe.image if recipe.image.startswith('http') else recipe.image | url }}"
+                 alt="" loading="lazy" decoding="async">
+            {%- else %}
+            <span class="card__icon" aria-hidden="true">{% include ".icons/" ~ group.icon ~ ".svg" %}</span>
+            {%- endif %}
+          </div>
+          <div class="card__body">
+            <span class="card__title">{{ recipe.title }}</span>
+            {%- if recipe.subtitle %}
+            <span class="card__subtitle">{{ recipe.subtitle }}</span>
+            {%- endif %}
+          </div>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>
+{% endblock %}

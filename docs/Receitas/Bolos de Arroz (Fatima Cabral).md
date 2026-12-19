@@ -1,9 +1,4 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - bolos
 ---
@@ -12,10 +7,7 @@ tags:
 
 > Receita para 30 Bolos
 
-<br>
-
-## **Ingredientes**
-<hr>
+## Ingredientes
 
 * 6 Ovos
 * 4 Chávenas de Farinha Branca de Neve
@@ -24,11 +16,8 @@ tags:
 * 1 Pacote de Jello de Limão
 * 2 Chávenas de Leite
 
-
-## **Preparação**
-<hr>
+## Preparação
 
 * Mistura-se a Farinha, o açúcar, a manteiga e o Jello de Limão
 * Por fim adiciona-se os ovos 1 por um
 * Adicionar o leite aos poucos, à maneira que a massa precisa
-

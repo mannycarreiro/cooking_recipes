@@ -1,21 +1,11 @@
 ---
-hide:
-  - navigation
-  - toc
-  - footer
-  - tags
 tags:
   - tartes
 ---
 
 # Tarte de Amêndoa
 
-<hr>
-
-<br>
-
-
-## **Ingredientes**
+## Ingredientes
 
 ### Base
 
@@ -24,9 +14,7 @@ tags:
 * 1 ovo
 * 75gr de açúcar
 
-
 Por a base no forno +/- 20 min a 180C ou 350F
-
 
 ### Recheio
 
@@ -35,11 +23,7 @@ Por a base no forno +/- 20 min a 180C ou 350F
 * ½ copo de leite bem quente
 * 125gr de manteiga
 
-
-
-<br>
-
-## **Preparação**
+## Preparação
 
 ## Recheio
 
@@ -50,6 +34,3 @@ Por a base no forno +/- 20 min a 180C ou 350F
 5. Por na base e deixar arrefecer
 
 Cozer a tarte a 180º F
-
-<br>
-
