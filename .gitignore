@@ -2,4 +2,4 @@
 mkdocs/include/**
 mkdocs/lib/**
 mkdocs/share/**
-.DS_Store
+.DS_Store__pycache__/
