@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Motion — calm, physical, interruptible.
+   Springs are CSS linear() curves sampled from Apple-style springs:
+   --spring        damping 1.0, response 0.4s (no overshoot)  ~600ms
+   --spring-bounce damping 0.7, response 0.35s (≈4% overshoot) ~550ms
+   Bounce is reserved for things you tap. Reduced motion → fades only.
+   ========================================================================== */
+:root {
+  --spring: linear(0, 0.06, 0.186, 0.329, 0.466, 0.584, 0.682, 0.76, 0.821, 0.868,
+    0.903, 0.929, 0.949, 0.963, 0.973, 0.981, 0.986, 0.99, 0.993, 0.995, 0.997, 0.998, 1);
+  --spring-bounce: linear(0, 0.046, 0.158, 0.3, 0.45, 0.592, 0.717, 0.82, 0.9, 0.96,
+    1.001, 1.026, 1.04, 1.046, 1.045, 1.041, 1.035, 1.028, 1.021, 1.015, 1.01, 1.006,
+    1.003, 1.001, 1);
+}
+
+/* ---------- Cross-page transitions (card ⇄ recipe) ------------------------ */
+@view-transition { navigation: auto; }
+
+/* The top bar is identical on every page: keep it still */
+.md-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 10; animation: none; }
+/* Tight boxes so the title morph scales text instead of stretching it */
+.card__title { align-self: flex-start; }
+.md-content__inner:has(.recipe-top) > h1 { width: fit-content; }
+
+::view-transition-group(*) {
+  animation-duration: 550ms;
+  animation-timing-function: var(--spring);
+}
+/* Rest of the page: going in, home recedes and the recipe comes forward;
+   going back, the reverse (same path both ways). */
+::view-transition-old(root) { animation: 220ms ease-out both vt-fade-out; }
+::view-transition-new(root) { animation: 420ms var(--spring) both vt-fade-in; }
+html.vt-forward::view-transition-old(root) { animation: 260ms ease-out both vt-recede; }
+html.vt-forward::view-transition-new(root) { animation: 520ms var(--spring) 40ms both vt-come-forward; }
+html.vt-back::view-transition-old(root) { animation: 240ms ease-out both vt-come-forward-out; }
+html.vt-back::view-transition-new(root) { animation: 520ms var(--spring) both vt-recede-in; }
+
+/* Shared elements: the title morphs; the card's colour block becomes the
+   category chip (cross-fading as it changes shape). */
+::view-transition-old(recipe-title),
+::view-transition-new(recipe-title) { height: 100%; object-fit: contain; object-position: left center; }
+/* Quick hand-off between the small and large title so it reads as one */
+::view-transition-old(recipe-title) { animation: 160ms ease-out both vt-fade-out; }
+::view-transition-new(recipe-title) { animation: 200ms ease-in 60ms both vt-fade-in; }
+::view-transition-old(recipe-media),
+::view-transition-new(recipe-media) { height: 100%; object-fit: cover; }
+::view-transition-old(recipe-media) { animation: 300ms ease-out both vt-fade-out; }
+::view-transition-new(recipe-media) { animation: 300ms ease-in both vt-fade-in; }
+::view-transition-group(recipe-media) { border-radius: var(--radius-lg); overflow: hidden; }
+::view-transition-old(recipe-photo),
+::view-transition-new(recipe-photo) { height: 100%; object-fit: cover; }
+::view-transition-group(recipe-photo) { border-radius: var(--radius-lg); overflow: hidden; }
+
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-recede { to { opacity: 0; transform: scale(0.97); } }
+@keyframes vt-come-forward { from { opacity: 0; transform: scale(1.03); } }
+@keyframes vt-come-forward-out { to { opacity: 0; transform: scale(1.03); } }
+@keyframes vt-recede-in { from { opacity: 0; transform: scale(0.97); } }
+
+/* ---------- Filter: cards glide, leave and arrive ------------------------- */
+html.vt-filter::view-transition-old(root) { display: none; }
+html.vt-filter::view-transition-new(root) { animation: none; }
+html.vt-filter::view-transition-group(*) { animation-duration: 500ms; }
+html.vt-filter::view-transition-old(*):only-child { animation: 200ms ease-out both vt-card-out; }
+html.vt-filter::view-transition-new(*):only-child { animation: 450ms var(--spring) 60ms both vt-card-in; }
+@keyframes vt-card-out { to { opacity: 0; transform: scale(0.92); } }
+@keyframes vt-card-in { from { opacity: 0; transform: scale(0.92); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Homepage entrance (skipped when arriving via a transition) -- */
+  html:not(.vt-arrived) .home__hero > *,
+  html:not(.vt-arrived) .chips {
+    animation: rise 600ms var(--spring) backwards;
+  }
+  html:not(.vt-arrived) .home__lede { animation-delay: 50ms; }
+  html:not(.vt-arrived) .home__search { animation-delay: 100ms; }
+  html:not(.vt-arrived) .chips { animation-delay: 150ms; }
+  html:not(.vt-arrived) .cards > li > .card {
+    animation: rise 650ms var(--spring) backwards;
+    animation-delay: calc(180ms + min(var(--i, 0), 12) * 35ms);
+  }
+
+  /* ---------- Tap feedback ----------------------------------------------- */
+  .recipe-ingredients li[aria-checked="true"] .tick { animation: pop 500ms var(--spring-bounce); }
+  .md-typeset .recipe-steps > li[aria-current="step"]::before { animation: pop 500ms var(--spring-bounce); }
+  .wake-toggle[aria-pressed="true"] { animation: pill-on 550ms var(--spring-bounce); }
+  .wake-toggle[aria-pressed="true"] svg { animation: wiggle 600ms var(--spring) 80ms; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(0.9rem); } }
+@keyframes pop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+@keyframes pill-on { 0% { transform: scale(0.9); } 100% { transform: scale(1); } }
+@keyframes wiggle {
+  0% { transform: rotate(0); } 30% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); } 100% { transform: rotate(0); }
+}
+
+/* ---------- Scroll-driven: reveal and large-title collapse ----------------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Cards and recipe sections ease in as they scroll into view */
+    .cards > li,
+    [dir] .md-typeset .recipe-ingredients,
+    .md-typeset .recipe-steps > li,
+    .md-content__inner > h2 {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 5rem;
+    }
+    /* The big recipe title shrinks and fades as it slides under the top
+       bar, where Material shows the title in small type. */
+    .md-content__inner:has(.recipe-top) > h1 {
+      transform-origin: left bottom;
+      animation: title-collapse linear both;
+      animation-timeline: view(block 2.4rem 0);
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(1.2rem) scale(0.985); } }
+@keyframes title-collapse { to { opacity: 0; transform: scale(0.86); } }
+
+/* ---------- Reduced motion: keep only short cross-fades -------------------- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-duration: 0s; }
+  ::view-transition-old(*), html.vt-filter::view-transition-old(*):only-child { animation: 150ms ease both vt-fade-out; }
+  ::view-transition-new(*), html.vt-filter::view-transition-new(*):only-child { animation: 150ms ease both vt-fade-in; }
+}

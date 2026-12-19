@@ -8,6 +8,10 @@
 
 {% block extrahead %}
   {{ i18n.head_script() }}
+  {#- Cross-page transitions: wait for the page's end marker before first
+      paint so shared elements exist when the transition starts. -#}
+  <link rel="expect" href="#vt-ready" blocking="render">
+  <script src="{{ 'javascripts/transitions.js' | url }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -28,6 +32,7 @@
     {% include ".icons/material/chef-hat.svg" %}
     <span>{{ i18n.t("Manter ecrã ligado", "Keep screen on") }}</span>
   </button>
+  <span id="vt-ready" hidden></span>
   {%- else %}
   {{ super() }}
   {%- endif %}

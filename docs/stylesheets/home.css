@@ -64,6 +64,25 @@
 .chip:active { transform: scale(0.95); }
 .chip__count { margin-left: 0.15em; opacity: 0.5; font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"] { background: var(--md-default-fg-color); color: var(--md-default-bg-color); }
+/* With JS, one indicator slides between chips: it sits above the chip
+   backgrounds but below their labels. */
+.chips { position: relative; }
+.chip__label { position: relative; z-index: 2; }
+.chips__indicator {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: none;
+  border-radius: var(--radius-pill);
+  background: var(--md-default-fg-color);
+  pointer-events: none;
+}
+.chips.has-indicator .chips__indicator { display: block; }
+.chips.has-indicator .chip[aria-pressed="true"] { background: var(--fill); }
+.chips.is-ready .chips__indicator {
+  transition: transform 500ms var(--spring, ease), width 500ms var(--spring, ease), height 500ms var(--spring, ease);
+}
 .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .shelf { margin-top: 1.2rem; }
@@ -130,11 +149,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.shelf.is-entering .card { animation: card-in 380ms var(--ease-spring) both; }
-@keyframes card-in { from { opacity: 0; transform: translateY(0.4rem) scale(0.98); } }
-
 @media (prefers-reduced-motion: reduce) {
-  .shelf.is-entering .card { animation: fade-in 200ms ease both; }
   .card:hover, .card:active { transform: none; }
 }
 @media (prefers-contrast: more) {

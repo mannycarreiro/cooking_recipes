@@ -107,14 +107,30 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* PT · EN segmented control */
 .lang-switch {
-  display: inline-flex;
+  position: relative;
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   flex: none;
   margin: 0 0.3rem;
   padding: 0.1rem;
   border-radius: 0.45rem;
   background: var(--fill);
 }
+/* Thumb slides under the active label (position set by html[data-lang]) */
+.lang-switch::before {
+  content: "";
+  position: absolute;
+  inset: 0.1rem auto 0.1rem 0.1rem;
+  width: calc(50% - 0.1rem);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  box-shadow: 0 0.05rem 0.15rem rgb(0 0 0 / 0.12);
+  transition: transform 450ms var(--spring, ease);
+}
+html[data-lang="en"] .lang-switch::before { transform: translateX(100%); }
 .lang-switch button {
+  position: relative;
   min-width: 1.7rem;
   padding: 0.2rem 0.4rem;
   border: 0;
@@ -127,15 +143,11 @@ body { -webkit-font-smoothing: antialiased; }
   letter-spacing: 0.02em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 200ms var(--ease-spring), color 200ms ease, transform 100ms ease-out;
+  transition: color 200ms ease, transform 100ms ease-out;
 }
 .lang-switch button:active { transform: scale(0.94); }
 html:not([data-lang="en"]) .lang-switch [data-set-lang="pt"],
-html[data-lang="en"] .lang-switch [data-set-lang="en"] {
-  background: var(--surface);
-  box-shadow: 0 0.05rem 0.15rem rgb(0 0 0 / 0.12);
-  color: var(--md-default-fg-color);
-}
+html[data-lang="en"] .lang-switch [data-set-lang="en"] { color: var(--md-default-fg-color); }
 .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .md-search__form {
@@ -259,28 +271,43 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
   inset-inline: 2.75em 0;
   border-top: 0.5px solid var(--hairline);
 }
-[dir] .md-typeset .recipe-ingredients > li::before {
-  content: "";
+/* Tick: circle fills, then the check is drawn (stroke-dashoffset) */
+.recipe-ingredients .tick {
+  display: grid;
   flex: none;
+  place-items: center;
   width: 1.25em;
   height: 1.25em;
   margin-top: 0.12em;
   border: 1.5px solid var(--md-default-fg-color--lighter);
   border-radius: 50%;
-  background: transparent center / 70% no-repeat;
-  transition: background-color 160ms var(--ease-spring), border-color 160ms ease, transform 200ms var(--ease-spring);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-spring);
+}
+.recipe-ingredients .tick svg { width: 78%; height: 78%; overflow: visible; }
+.recipe-ingredients .tick path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 120ms ease-in;
 }
 [dir] .md-typeset .recipe-ingredients > li:active { background: var(--fill); }
-[dir] .md-typeset .recipe-ingredients > li:active::before { transform: scale(0.85); }
-[dir] .md-typeset .recipe-ingredients > li[aria-checked="true"] {
-  color: var(--md-default-fg-color--light);
-  text-decoration: line-through;
-  text-decoration-color: var(--md-default-fg-color--lighter);
+[dir] .md-typeset .recipe-ingredients > li:active .tick { transform: scale(0.85); }
+.recipe-ingredients li[aria-checked="true"] .tick { border-color: var(--accent); background-color: var(--accent); }
+.recipe-ingredients li[aria-checked="true"] .tick path { stroke-dashoffset: 0; transition: stroke-dashoffset 260ms 90ms ease-out; }
+/* Strike-through drawn left to right across the text */
+.recipe-ingredients .ing-text {
+  background: linear-gradient(currentColor, currentColor) 0 58% / 0 1px no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 240ms ease-out, color 200ms ease;
 }
-[dir] .md-typeset .recipe-ingredients > li[aria-checked="true"]::before {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+.recipe-ingredients li[aria-checked="true"] .ing-text {
+  background-size: 100% 1px;
+  color: var(--md-default-fg-color--light);
 }
 [dir] .md-typeset .recipe-ingredients > li:focus-visible {
   outline: 2px solid var(--accent);
@@ -377,5 +404,5 @@ html[data-lang="en"] .lang-switch [data-set-lang="en"] {
 @media print {
   .recipe-top, .wake-toggle, .md-header { display: none !important; }
   [dir] .md-typeset .recipe-ingredients { box-shadow: none; }
-  [dir] .md-typeset .recipe-ingredients > li::before { border-color: #000; }
+  .recipe-ingredients .tick { border-color: #000; }
 }

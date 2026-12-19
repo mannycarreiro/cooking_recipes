@@ -62,43 +62,72 @@
   }
 
   /* ---------- Homepage: category chips ---------- */
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   function initFilter() {
+    var nav = document.querySelector(".chips");
     var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
     var shelves = Array.prototype.slice.call(document.querySelectorAll(".shelf[data-category]"));
+    var indicator = document.querySelector(".chips__indicator");
     if (!chips.length) return;
 
-    function apply(slug, push) {
-      var known = chips.some(function (c) { return c.dataset.filter === slug; });
-      if (!known) slug = "all";
+    // The dark "selected" pill is one element that slides between chips.
+    function moveIndicator() {
+      var chip = nav.querySelector('.chip[aria-pressed="true"]');
+      if (!indicator || !chip) return;
+      indicator.style.width = chip.offsetWidth + "px";
+      indicator.style.height = chip.offsetHeight + "px";
+      indicator.style.transform = "translate(" + chip.offsetLeft + "px," + chip.offsetTop + "px)";
+    }
+
+    function update(slug) {
       chips.forEach(function (c) {
         c.setAttribute("aria-pressed", String(c.dataset.filter === slug));
       });
       shelves.forEach(function (s) {
-        var show = slug === "all" || s.dataset.category === slug;
-        var wasHidden = s.hidden;
-        s.hidden = !show;
-        s.classList.remove("is-entering");
-        if (show && wasHidden) {
-          void s.offsetWidth; // restart the entrance animation
-          s.classList.add("is-entering");
-        }
+        s.hidden = !(slug === "all" || s.dataset.category === slug);
       });
-      if (push) {
-        var url = slug === "all" ? location.pathname + location.search : "#" + slug;
-        history.replaceState(null, "", url);
+      moveIndicator();
+    }
+
+    // Cards that stay glide to their new place; others shrink away or pop in.
+    function apply(slug, animate) {
+      var known = chips.some(function (c) { return c.dataset.filter === slug; });
+      if (!known) slug = "all";
+      if (!animate || reducedMotion.matches || !document.startViewTransition) {
+        update(slug);
+        return;
       }
+      var named = Array.prototype.slice.call(document.querySelectorAll(".card, .shelf__title"));
+      named.forEach(function (el, i) { el.style.viewTransitionName = "f" + i; });
+      document.documentElement.classList.add("vt-filter");
+      var t = document.startViewTransition(function () { update(slug); });
+      t.finished.finally(function () {
+        named.forEach(function (el) { el.style.viewTransitionName = ""; });
+        document.documentElement.classList.remove("vt-filter");
+      });
     }
 
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
-        apply(chip.dataset.filter, true);
-        chip.scrollIntoView({ block: "nearest", inline: "nearest" });
+        var slug = chip.dataset.filter;
+        apply(slug, true);
+        history.replaceState(null, "", slug === "all" ? location.pathname + location.search : "#" + slug);
+        chip.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
       });
     });
-    apply(decodeURIComponent(location.hash.slice(1)) || "all", false);
     window.addEventListener("hashchange", function () {
-      apply(decodeURIComponent(location.hash.slice(1)) || "all", false);
+      apply(decodeURIComponent(location.hash.slice(1)) || "all", true);
     });
+
+    apply(decodeURIComponent(location.hash.slice(1)) || "all", false);
+    if (indicator) {
+      nav.classList.add("has-indicator");
+      // Language switches and resizes change chip widths.
+      if ("ResizeObserver" in window) new ResizeObserver(moveIndicator).observe(nav);
+      new MutationObserver(moveIndicator).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+      requestAnimationFrame(function () { nav.classList.add("is-ready"); });
+    }
   }
 
   /* ---------- Recipe page: ingredients & steps ---------- */
@@ -141,6 +170,13 @@
     classifyLists(article);
 
     article.querySelectorAll(".recipe-ingredients > li").forEach(function (li) {
+      // Wrap the text (for the drawn strike-through) and add a drawable tick.
+      var text = document.createElement("span");
+      text.className = "ing-text";
+      while (li.firstChild) text.appendChild(li.firstChild);
+      li.appendChild(text);
+      li.insertAdjacentHTML("afterbegin",
+        '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></span>');
       li.setAttribute("role", "checkbox");
       li.setAttribute("aria-checked", "false");
       makeToggleable(li, function (item) {
@@ -158,6 +194,22 @@
     });
 
     initWakeLock();
+    initBackLink();
+  }
+
+  // "All recipes" goes back in history when we came from the homepage, so
+  // its scroll position and filter are restored (and the card morph lands).
+  function initBackLink() {
+    var back = document.querySelector(".recipe-back");
+    if (!back || !document.referrer) return;
+    var home, ref;
+    try { home = new URL(back.href); ref = new URL(document.referrer); } catch (e) { return; }
+    if (ref.origin !== home.origin || ref.pathname !== home.pathname || history.length < 2) return;
+    back.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      history.back();
+    });
   }
 
   /* ---------- Keep screen on while cooking ---------- */
