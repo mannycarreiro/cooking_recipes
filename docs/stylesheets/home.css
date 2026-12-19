@@ -1,0 +1,142 @@
+/* Homepage: hero, search entry, category chips, recipe card grid.
+   Uses tokens from extra.css. */
+
+/* ---------- Homepage ------------------------------------------------------ */
+.md-content__inner:has(.home) { max-width: 60rem; }
+.md-content__inner:has(.home) > :not(.home) { display: none; }
+.home__hero { margin: 0.8rem 0 1.2rem; }
+.home__title {
+  margin: 0;
+  font-size: clamp(1.8rem, 1.3rem + 2.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.home__lede {
+  margin: 0.4rem 0 1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.85rem;
+}
+.home__search {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 24rem;
+  height: 2.2rem;
+  padding: 0 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--fill);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8rem;
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 100ms ease-out;
+}
+.home__search svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+.home__search:active { transform: scale(0.985); }
+
+.chips {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 -0.8rem 0.4rem;
+  padding: 0.2rem 0.8rem 0.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+@media (min-width: 45em) { .chips { flex-wrap: wrap; overflow: visible; } }
+.chip {
+  flex: none;
+  scroll-snap-align: start;
+  padding: 0.4rem 0.8rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 100ms ease-out, background-color 200ms ease, color 200ms ease;
+}
+.chip:active { transform: scale(0.95); }
+.chip__count { margin-left: 0.15em; opacity: 0.5; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--md-default-fg-color); color: var(--md-default-bg-color); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.shelf { margin-top: 1.2rem; }
+.shelf[hidden] { display: none; }
+.shelf__title {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+[dir] .md-typeset .cards:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.6rem), 1fr));
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 45em) {
+  [dir] .md-typeset .cards:not([hidden]) { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.9rem; }
+}
+[dir] .md-typeset .cards > li { display: flex; margin: 0; }
+.md-typeset a.card { color: var(--md-default-fg-color); }
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 350ms var(--ease-spring), box-shadow 350ms var(--ease-spring);
+}
+.card:active { transform: scale(0.97); transition-duration: 100ms; }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-0.12rem); box-shadow: var(--surface-shadow-raised); }
+  .card:hover:active { transform: scale(0.97); }
+}
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card__media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--tint);
+}
+.card__media img { width: 100%; height: 100%; object-fit: cover; }
+.card__icon svg { width: 2.2rem; height: 2.2rem; fill: var(--ink); opacity: 0.9; }
+.card__body { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.6rem 0.75rem 0.75rem; }
+.card__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.card__subtitle {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.shelf.is-entering .card { animation: card-in 380ms var(--ease-spring) both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(0.4rem) scale(0.98); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf.is-entering .card { animation: fade-in 200ms ease both; }
+  .card:hover, .card:active { transform: none; }
+}
+@media (prefers-contrast: more) {
+  .card, .chip, .home__search { outline: 1px solid var(--md-default-fg-color--lighter); }
+}

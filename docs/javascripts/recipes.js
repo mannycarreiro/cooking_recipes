@@ -3,6 +3,64 @@
 (function () {
   "use strict";
 
+  /* ---------- Language: PT / EN labels ---------- */
+  // Text in templates is rendered in both languages (CSS shows one); these
+  // are attributes Material renders once, so they are swapped here.
+  var STRINGS = {
+    pt: { search: "Procurar", palette: ["Seguir o sistema", "Modo claro", "Modo escuro"] },
+    en: { search: "Search", palette: ["Follow system", "Light mode", "Dark mode"] }
+  };
+  // Site names come from the header (mkdocs.yml extra.site_names); the logo's
+  // title holds config.site_name, which Material uses in <title>.
+  function siteNames() {
+    var topic = document.querySelector(".md-header__topic");
+    var logo = document.querySelector(".md-header .md-logo");
+    var get = function (sel) { var el = topic && topic.querySelector(sel); return el ? el.textContent.trim() : ""; };
+    return { pt: get(".l-pt"), en: get(".l-en"), config: logo ? logo.title : "" };
+  }
+
+  function currentLang() {
+    return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "pt";
+  }
+
+  function applyLang(lang) {
+    var root = document.documentElement;
+    root.setAttribute("data-lang", lang);
+    root.lang = lang;
+    var t = STRINGS[lang];
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.setLang === lang));
+    });
+    var input = document.querySelector(".md-search__input");
+    if (input) { input.placeholder = t.search; input.setAttribute("aria-label", t.search); }
+    document.querySelectorAll('.md-header__option label[for^="__palette_"]').forEach(function (label) {
+      // label "for" points at the *next* option; its own option is the previous index
+      var input = label.previousElementSibling;
+      var i = input ? Number(input.id.replace("__palette_", "")) : -1;
+      if (t.palette[i]) label.title = t.palette[i];
+    });
+    document.querySelectorAll('.md-header__option input[name="__palette"]').forEach(function (opt) {
+      var i = Number(opt.id.replace("__palette_", ""));
+      if (t.palette[i] && opt.hasAttribute("aria-label")) opt.setAttribute("aria-label", t.palette[i]);
+    });
+    var names = siteNames();
+    [names.config, names[lang === "en" ? "pt" : "en"]].forEach(function (name) {
+      if (name && names[lang]) document.title = document.title.replace(name, names[lang]);
+    });
+  }
+
+  function initLang() {
+    applyLang(currentLang());
+    document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var lang = button.dataset.setLang;
+        try { localStorage.setItem("recipes.lang", lang); } catch (e) {}
+        applyLang(lang);
+      });
+    });
+  }
+
   /* ---------- Homepage: category chips ---------- */
   function initFilter() {
     var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
@@ -54,8 +112,9 @@
     Array.prototype.forEach.call(article.children, function (el) {
       if (el.tagName === "H2") {
         var text = el.textContent.trim();
-        if (INGREDIENTS.test(text)) mode = "ingredients";
-        else if (STEPS.test(text)) mode = "steps";
+        var section = el.getAttribute("data-section");
+        if (section === "ingredients" || (!section && INGREDIENTS.test(text))) mode = "ingredients";
+        else if (section === "steps" || (!section && STEPS.test(text))) mode = "steps";
         else if (mode !== "steps") mode = null;
         return;
       }
@@ -131,7 +190,7 @@
     });
   }
 
-  function init() { initFilter(); initRecipe(); }
+  function init() { initLang(); initFilter(); initRecipe(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

@@ -40,7 +40,11 @@ plugins:
         - templates/template_v1.md
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/home.css
 extra_javascript:
   - javascripts/recipes.js
 extra:
   generator: false
+  site_names:
+    pt: Receitas de Culinária
+    en: Cooking & Baking Recipes

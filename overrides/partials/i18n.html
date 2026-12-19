@@ -1,0 +1,21 @@
+{#- Bilingual label: both languages are rendered; CSS shows the active one
+    (html[data-lang], set before first paint by the head script). -#}
+{% macro t(pt, en) -%}
+<span class="l-pt" lang="pt">{{ pt }}</span><span class="l-en" lang="en">{{ en }}</span>
+{%- endmacro %}
+
+{#- Runs in <head> before paint: saved choice, else the browser language. -#}
+{% macro head_script() -%}
+<script>
+  (function () {
+    var lang;
+    try { lang = localStorage.getItem("recipes.lang"); } catch (e) {}
+    if (lang !== "pt" && lang !== "en") {
+      var prefs = navigator.languages || [navigator.language || ""];
+      lang = /^pt\b/i.test(prefs[0] || "") ? "pt" : "en";
+    }
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+  })();
+</script>
+{%- endmacro %}

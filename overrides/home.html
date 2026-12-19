@@ -1,4 +1,5 @@
 {% extends "main.html" %}
+{% import "partials/i18n.html" as i18n %}
 
 {#- Homepage: large title, search, category filter chips and recipe cards.
     Data comes from hooks/recipes.py (recipe_groups, recipe_count). -#}
@@ -8,28 +9,28 @@
 {% block content %}
 <div class="home">
   <header class="home__hero">
-    <h1 class="home__title">{{ page.title }}</h1>
-    <p class="home__lede">{{ recipe_count }} receitas de culinária e pastelaria</p>
+    <h1 class="home__title">{{ i18n.t(page.meta.titles.pt, page.meta.titles.en) }}</h1>
+    <p class="home__lede">{{ i18n.t(recipe_count ~ " receitas de culinária e pastelaria", recipe_count ~ " cooking & baking recipes") }}</p>
     <label class="home__search" for="__search">
       {% include ".icons/material/magnify.svg" %}
-      <span>Procurar receitas</span>
+      <span>{{ i18n.t("Procurar receitas", "Search recipes") }}</span>
     </label>
   </header>
 
-  <nav class="chips" aria-label="Categorias">
+  <nav class="chips" aria-label="Categorias / Categories">
     <button class="chip" type="button" data-filter="all" aria-pressed="true">
-      Todas <span class="chip__count">{{ recipe_count }}</span>
+      {{ i18n.t("Todas", "All") }} <span class="chip__count">{{ recipe_count }}</span>
     </button>
     {%- for group in recipe_groups %}
     <button class="chip" type="button" data-filter="{{ group.slug }}" aria-pressed="false">
-      {{ group.label }} <span class="chip__count">{{ group.recipes | length }}</span>
+      {{ i18n.t(group.label, group.label_en) }} <span class="chip__count">{{ group.recipes | length }}</span>
     </button>
     {%- endfor %}
   </nav>
 
   {%- for group in recipe_groups %}
   <section class="shelf" data-category="{{ group.slug }}" aria-labelledby="cat-{{ group.slug }}">
-    <h2 class="shelf__title" id="cat-{{ group.slug }}">{{ group.label }}</h2>
+    <h2 class="shelf__title" id="cat-{{ group.slug }}">{{ i18n.t(group.label, group.label_en) }}</h2>
     <ul class="cards" role="list">
       {%- for recipe in group.recipes %}
       <li>

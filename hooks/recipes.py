@@ -15,21 +15,31 @@ import yaml
 
 RECIPE_DIR = "Receitas/"
 
-# Display order, label and Material icon per category tag.
+# Display order, Portuguese label, English label and Material icon per tag.
 CATEGORIES = {
-    "bolos": ("Bolos", "material/cake-variant"),
-    "tartes": ("Tartes", "material/chart-pie"),
-    "pudins": ("Pudins e outros", "material/cupcake"),
-    "doces": ("Doces", "material/candy"),
-    "aperitivos": ("Aperitivos", "material/cheese"),
-    "sopa": ("Sopas", "material/bowl-mix"),
-    "carne": ("Carne", "material/food-steak"),
-    "galinha": ("Galinha", "material/food-drumstick"),
-    "peixe": ("Peixe", "material/fish"),
-    "molhos": ("Molhos", "material/bottle-tonic"),
-    "acompanhamentos": ("Acompanhamentos", "material/rice"),
+    "bolos": ("Bolos", "Cakes", "material/cake-variant"),
+    "tartes": ("Tartes", "Tarts", "material/chart-pie"),
+    "pudins": ("Pudins e outros", "Puddings & more", "material/cupcake"),
+    "doces": ("Doces", "Sweets", "material/candy"),
+    "aperitivos": ("Aperitivos", "Appetizers", "material/cheese"),
+    "sopa": ("Sopas", "Soups", "material/bowl-mix"),
+    "carne": ("Carne", "Meat", "material/food-steak"),
+    "galinha": ("Galinha", "Chicken", "material/food-drumstick"),
+    "peixe": ("Peixe", "Fish", "material/fish"),
+    "molhos": ("Molhos", "Sauces", "material/bottle-tonic"),
+    "acompanhamentos": ("Acompanhamentos", "Sides", "material/rice"),
 }
-FALLBACK = ("Outras", "material/silverware-fork-knife")
+FALLBACK = ("Outras", "Other", "material/silverware-fork-knife")
+
+# Main recipe section headings, shown in the active language.
+SECTIONS = {
+    "ingredients": ("Ingredientes", "Ingredients"),
+    "steps": ("Preparação", "Preparation"),
+}
+_SECTION_H2 = re.compile(
+    r"<h2\b([^>]*)>\s*(Ingredientes|Ingredients|Preparação|Preparation)(?![\w])",
+    re.I,
+)
 
 _FRONT_MATTER = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.S)
 _H1 = re.compile(r"^#\s+(.+?)\s*$", re.M)
@@ -47,8 +57,9 @@ def _sort_key(text: str) -> str:
 
 
 def _category(slug: str) -> dict:
-    label, icon = CATEGORIES.get(slug, FALLBACK)
-    return {"slug": slug if slug in CATEGORIES else "outras", "label": label, "icon": icon}
+    label, label_en, icon = CATEGORIES.get(slug, FALLBACK)
+    slug = slug if slug in CATEGORIES else "outras"
+    return {"slug": slug, "label": label, "label_en": label_en, "icon": icon}
 
 
 def _plain(text: str) -> str:
@@ -107,6 +118,22 @@ def _grouped() -> list[dict]:
             if recipe not in group["recipes"]:
                 group["recipes"].append(recipe)
     return [groups[s] for s in order if s in groups]
+
+
+def _bilingual_heading(match: re.Match) -> str:
+    word = match.group(2).lower()
+    key = "ingredients" if word.startswith("ingredient") else "steps"
+    pt, en = SECTIONS[key]
+    return (
+        f'<h2{match.group(1)} data-section="{key}">'
+        f'<span class="l-pt" lang="pt">{pt}</span> <span class="l-en" lang="en">{en}</span>'
+    )
+
+
+def on_page_content(html, page, config, files):
+    if page.file.src_uri.startswith(RECIPE_DIR):
+        html = _SECTION_H2.sub(_bilingual_heading, html)
+    return html
 
 
 def on_page_context(context, page, config, nav):
