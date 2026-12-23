@@ -1,62 +1,14 @@
 {% extends "main.html" %}
-{% import "partials/i18n.html" as i18n %}
 
 {#- Homepage: large title, search, category filter chips and recipe cards.
-    Data comes from hooks/recipes.py (recipe_groups, recipe_count). -#}
+    The markup comes from docs/index.md, which calls recipe_home() in
+    macros/recipes.py. -#}
+
+{#- Site name only, as MkDocs did for the homepage -#}
+{% block htmltitle %}<title>{{ config.site_name }}</title>{% endblock %}
 
 {% block tabs %}{% endblock %}
 
 {% block content %}
-<div class="home">
-  <header class="home__hero">
-    <h1 class="home__title">{{ i18n.t(page.meta.titles.pt, page.meta.titles.en) }}</h1>
-    <p class="home__lede">{{ i18n.t(recipe_count ~ " receitas de culinária e pastelaria", recipe_count ~ " cooking & baking recipes") }}</p>
-    <label class="home__search" for="__search">
-      {% include ".icons/material/magnify.svg" %}
-      <span>{{ i18n.t("Procurar receitas", "Search recipes") }}</span>
-    </label>
-  </header>
-
-  <nav class="chips" aria-label="Categorias / Categories">
-    <span class="chips__indicator" aria-hidden="true"></span>
-    <button class="chip" type="button" data-filter="all" aria-pressed="true">
-      <span class="chip__label">{{ i18n.t("Todas", "All") }} <span class="chip__count">{{ recipe_count }}</span></span>
-    </button>
-    {%- for group in recipe_groups %}
-    <button class="chip" type="button" data-filter="{{ group.slug }}" aria-pressed="false">
-      <span class="chip__label">{{ i18n.t(group.label, group.label_en) }} <span class="chip__count">{{ group.recipes | length }}</span></span>
-    </button>
-    {%- endfor %}
-  </nav>
-
-  {%- set ns = namespace(i=0) %}
-  {%- for group in recipe_groups %}
-  <section class="shelf" data-category="{{ group.slug }}" aria-labelledby="cat-{{ group.slug }}">
-    <h2 class="shelf__title" id="cat-{{ group.slug }}">{{ i18n.t(group.label, group.label_en) }}</h2>
-    <ul class="cards" role="list">
-      {%- for recipe in group.recipes %}
-      <li style="--i: {{ ns.i }}">{% set ns.i = ns.i + 1 %}
-        <a class="card cat--{{ group.slug }}" href="{{ recipe.url | url }}">
-          <div class="card__media">
-            {%- if recipe.image %}
-            <img src="{{ recipe.image if recipe.image.startswith('http') else recipe.image | url }}"
-                 alt="" loading="lazy" decoding="async">
-            {%- else %}
-            <span class="card__icon" aria-hidden="true">{% include ".icons/" ~ group.icon ~ ".svg" %}</span>
-            {%- endif %}
-          </div>
-          <div class="card__body">
-            <span class="card__title">{{ recipe.title }}</span>
-            {%- if recipe.subtitle %}
-            <span class="card__subtitle">{{ recipe.subtitle }}</span>
-            {%- endif %}
-          </div>
-        </a>
-      </li>
-      {%- endfor %}
-    </ul>
-  </section>
-  {%- endfor %}
-  <span id="vt-ready" hidden></span>
-</div>
+  {{ page.content }}
 {% endblock %}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Receitas — Apple-inspired theme on top of MkDocs Material
+   Receitas — Apple-inspired theme on top of Zensical (classic variant)
    Tokens → chrome (header/search) → recipe pages → a11y prefs
    Homepage styles live in home.css
    ========================================================================== */
@@ -95,23 +95,17 @@ body { -webkit-font-smoothing: antialiased; }
   box-shadow: none;
   transition: box-shadow 250ms ease;
 }
-/* backdrop-filter (and view-transition-name) make the header the containing
-   block for fixed descendants, which squeezes Material's full-screen mobile
-   search panel into the header bar and hides the results. Drop both while
-   search is open: the panel covers the page then, so nothing is lost. */
-[data-md-toggle="search"]:checked ~ .md-header {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  view-transition-name: none;
-}
 /* Scroll edge: hairline appears only once content scrolls under the bar */
 .md-header--shadow { box-shadow: 0 0.5px 0 var(--hairline); }
 .md-header__title { font-weight: 600; letter-spacing: -0.01em; }
 .md-header__button.md-logo { color: var(--accent); }
+/* Zensical swaps the header's drawer label for a button at runtime */
 .md-header__button[for="__drawer"],
+.md-header__button[data-md-component="drawer"],
 .md-sidebar,
 .md-footer,
 .md-tags,
+.md-header__source, /* Zensical always renders it; the site has no repo link */
 .md-source-file { display: none !important; }
 
 /* PT · EN segmented control */
@@ -159,20 +153,19 @@ html:not([data-lang="en"]) .lang-switch [data-set-lang="pt"],
 html[data-lang="en"] .lang-switch [data-set-lang="en"] { color: var(--md-default-fg-color); }
 .lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.md-search__form {
-  background: var(--fill);
+/* Header search button (Zensical opens its search dialog from it) */
+.md-search__button {
+  width: 11.7rem;
+  height: 1.8rem;
   border-radius: 0.5rem;
-  box-shadow: none;
+  background-color: var(--fill);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
 }
-.md-search__form:hover { background: var(--fill); }
-.md-search__input { color: inherit; }
-.md-search__input::placeholder { color: var(--md-default-fg-color--light); }
-[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
-  background: var(--surface);
-  border-radius: 0.5rem 0.5rem 0 0;
-}
-.md-search__output { border-radius: 0 0 0.5rem 0.5rem; }
-.md-search-result__article h1 { font-weight: 600; }
+.md-search__button:hover,
+.md-search__button:focus { background-color: var(--fill); color: var(--md-default-fg-color); }
+.md-search__button::before { top: 0.4rem; background-color: currentColor; }
+.md-search__button::after { top: 0.45rem; background: var(--fill); color: var(--md-default-fg-color--light); }
 
 .md-main__inner { margin-top: 0.8rem; }
 .md-content__inner { max-width: 34rem; margin-inline: auto; padding-inline: 0.8rem; }

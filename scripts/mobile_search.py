@@ -1,12 +1,14 @@
 """Check that search results show on a phone-sized screen.
 
 Usage:
-    .venv/bin/mkdocs build -d /tmp/recipes-site
-    .venv/bin/python scripts/mobile_search.py /tmp/recipes-site [chromium|webkit]
+    .venv/bin/zensical build
+    .venv/bin/python scripts/mobile_search.py site [chromium|webkit]
 
-Searches for "bolo" as an iPhone 13, twice: as the site is, and with the old
-header blur forced back on (which hid the results). Screenshots are saved next
-to the site folder. WebKit is Safari's engine. Exits 1 if results are hidden on the current site.
+Opens search from the homepage as an iPhone 13, types "bolo" key by key and
+checks that Zensical's search dialog fills the screen and its first result is
+on screen. Saves a screenshot in the site folder. WebKit is Safari's
+engine (headless WebKit draws no backdrop blur, so its screenshot looks
+see-through; real Safari blurs). Exits 1 if the results are hidden.
 Needs: pip install playwright && playwright install chromium webkit
 """
 import functools
@@ -27,43 +29,28 @@ site = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "site")
 engine = sys.argv[2] if len(sys.argv) > 2 else "chromium"
 if engine not in ("chromium", "webkit"):
     sys.exit("browser must be chromium or webkit")
-out_dir = os.path.dirname(site)
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=site))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = f"http://127.0.0.1:{srv.server_port}/"
 
-# Re-applies the old behaviour: blur kept on the header while search is open.
-REVERT = ('[data-md-toggle="search"]:checked ~ .md-header'
-          '{backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important}')
+# Zensical's search lives in a shadow root; Playwright's CSS selectors pierce it.
+RESULT = "dialog[open] [role=option]"
 
-FIRST_RESULT_IN_PANEL = """e => {
-  const r = e.getBoundingClientRect();
-  const p = document.querySelector(".md-search__inner").getBoundingClientRect();
-  return r.top < p.bottom;
-}"""
-
-ok = True
 with sync_playwright() as p:
     browser = getattr(p, engine).launch()
-    for name, css in [("with-fix", None), ("without-fix", REVERT)]:
-        page = browser.new_page(**p.devices["iPhone 13"])
-        page.goto(url)
-        if css:
-            page.add_style_tag(content=css)
-        page.click('label[for="__search"]')
-        # Type key by key: WebKit ignores fill() for Material's search (no key events)
-        page.locator(".md-search__input").press_sequentially("bolo", delay=50)
-        page.wait_for_selector(".md-search-result__item", state="attached")
-        page.wait_for_timeout(500)
-        items = page.locator(".md-search-result__item")
-        panel = page.locator(".md-search__inner").bounding_box()
-        shown = items.first.evaluate(FIRST_RESULT_IN_PANEL)
-        print(f"{engine} {name}: {items.count()} results, panel {panel['height']:.0f}px "
-              f"of {page.viewport_size['height']}px, first result on screen: {shown}")
-        page.screenshot(path=os.path.join(out_dir, f"mobile-search-{engine}-{name}.png"))
-        if css is None and not shown:
-            ok = False
-        page.close()
+    page = browser.new_page(**p.devices["iPhone 13"])
+    page.goto(f"http://127.0.0.1:{srv.server_port}/")
+    page.click(".home__search")
+    # Type key by key, as a person does (some engines ignore fill() here)
+    page.keyboard.type("bolo", delay=50)
+    page.wait_for_selector(RESULT)
+    page.wait_for_timeout(300)
+    viewport = page.viewport_size
+    dialog = page.locator("dialog[open]").bounding_box()
+    first = page.locator(RESULT).first.bounding_box()
+    shown = first is not None and 0 <= first["y"] < viewport["height"]
+    print(f"{engine}: {page.locator(RESULT).count()} results, dialog "
+          f"{dialog['height']:.0f}px of {viewport['height']}px, first result on screen: {shown}")
+    page.screenshot(path=os.path.join(site, f"mobile-search-{engine}.png"))
     browser.close()
 srv.shutdown()
-sys.exit(0 if ok else 1)
+sys.exit(0 if shown else 1)

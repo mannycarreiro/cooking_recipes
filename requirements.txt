@@ -1,3 +1,1 @@
-mkdocs==1.6.1
-mkdocs-material==9.8.3
-mkdocs-exclude-search==0.6.7
+zensical==0.1.7

@@ -32,8 +32,16 @@
     document.querySelectorAll("[data-set-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.setLang === lang));
     });
-    var input = document.querySelector(".md-search__input");
-    if (input) { input.placeholder = t.search; input.setAttribute("aria-label", t.search); }
+    // Header search: Zensical's button and its dialog wrapper, plus the
+    // header icon button (mobile), which Zensical labels in the theme language.
+    var button = document.querySelector(".md-search__button");
+    if (button) button.textContent = t.search;
+    document.querySelectorAll('.md-search, [data-md-component="search-toggle"]').forEach(function (el) {
+      el.setAttribute("aria-label", t.search);
+    });
+    document.querySelectorAll('[data-md-component="search-toggle"] .md-visually-hidden').forEach(function (el) {
+      el.textContent = t.search;
+    });
     document.querySelectorAll('.md-header__option label[for^="__palette_"]').forEach(function (label) {
       // label "for" points at the *next* option; its own option is the previous index
       var input = label.previousElementSibling;
@@ -134,12 +142,35 @@
   var INGREDIENTS = /^(ingredientes|ingredients)\b/i;
   var STEPS = /^(prepara[cç][aã]o|preparation|modo de prepara)/i;
 
+  // Main section headings in both languages; CSS shows the active one.
+  var SECTIONS = {
+    ingredients: ["Ingredientes", "Ingredients"],
+    steps: ["Preparação", "Preparation"]
+  };
+  var SECTION_WORD = /^\s*(Ingredientes|Ingredients|Preparação|Preparation)(?![\wÀ-ÿ])/i;
+
+  // "Ingredientes …" → <span lang=pt>Ingredientes</span><span lang=en>Ingredients</span> …
+  function translateHeading(h2) {
+    var node = h2.firstChild;
+    var match = node && node.nodeType === 3 && SECTION_WORD.exec(node.nodeValue);
+    if (!match) return;
+    var key = /^ingredient/i.test(match[1]) ? "ingredients" : "steps";
+    h2.setAttribute("data-section", key);
+    var label = document.createElement("span");
+    label.innerHTML = '<span class="l-pt" lang="pt"></span> <span class="l-en" lang="en"></span>';
+    label.firstChild.textContent = SECTIONS[key][0];
+    label.lastChild.textContent = SECTIONS[key][1];
+    node.nodeValue = node.nodeValue.slice(match[0].length);
+    while (label.firstChild) h2.insertBefore(label.firstChild, node);
+  }
+
   // Walk the article: lists under an "Ingredientes" h2 become checklists,
   // lists from "Preparação" onward (until the next ingredients h2) become steps.
   function classifyLists(article) {
     var mode = null;
     Array.prototype.forEach.call(article.children, function (el) {
       if (el.tagName === "H2") {
+        translateHeading(el);
         var text = el.textContent.trim();
         var section = el.getAttribute("data-section");
         if (section === "ingredients" || (!section && INGREDIENTS.test(text))) mode = "ingredients";

@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% import "partials/i18n.html" as i18n %}
-{% import "partials/languages/en.html" as en %}
 
 {#- Recipe pages: back link + category eyebrow above the title, and a
     "keep screen on" control (shown by JS only where Wake Lock exists).
@@ -15,16 +14,21 @@
 {% endblock %}
 
 {% block content %}
-  {%- if recipe_category %}
+  {%- if page.url[:9] == "Receitas/" %}
+  {#- Main category: the first front matter tag (mkdocs.yml extra.categories) -#}
+  {%- set cats = config.extra.categories %}
+  {%- set tag = (page.meta.tags[0] if page.meta and page.meta.tags else "") | string | trim | lower %}
+  {%- set slug = tag if tag in cats else "outras" %}
+  {%- set cat = cats[slug] %}
+  {%- set home = config.extra.homepage | d(nav.homepage.url, true) | url %}
   <div class="recipe-top">
-    <a class="recipe-back" href="{{ nav.homepage.url | url }}">
+    <a class="recipe-back" href="{{ home }}">
       {% include ".icons/material/arrow-left.svg" %}
       <span>{{ i18n.t("Todas as receitas", "All recipes") }}</span>
     </a>
-    <a class="recipe-eyebrow cat--{{ recipe_category.slug }}"
-       href="{{ nav.homepage.url | url }}#{{ recipe_category.slug }}">
-      {% include ".icons/" ~ recipe_category.icon ~ ".svg" %}
-      <span>{{ i18n.t(recipe_category.label, recipe_category.label_en) }}</span>
+    <a class="recipe-eyebrow cat--{{ slug }}" href="{{ home }}#{{ slug }}">
+      {% include ".icons/" ~ cat.icon ~ ".svg" %}
+      <span>{{ i18n.t(cat.label, cat.label_en) }}</span>
     </a>
   </div>
   {{ super() }}
@@ -36,31 +40,4 @@
   {%- else %}
   {{ super() }}
   {%- endif %}
-{% endblock %}
-
-{#- Material reads its UI strings from #__config when its bundle starts;
-    swap in the English set first if English is active. -#}
-{% block config %}
-  {{ super() }}
-  <script id="__config_en" type="application/json">
-    {{- {
-      "search.result.placeholder": en.t("search.result.placeholder"),
-      "search.result.none": en.t("search.result.none"),
-      "search.result.one": en.t("search.result.one"),
-      "search.result.other": en.t("search.result.other"),
-      "search.result.more.one": en.t("search.result.more.one"),
-      "search.result.more.other": en.t("search.result.more.other"),
-      "search.result.term.missing": en.t("search.result.term.missing")
-    } | tojson -}}
-  </script>
-  <script>
-    (function () {
-      if (document.documentElement.getAttribute("data-lang") !== "en") return;
-      var cfg = document.getElementById("__config");
-      var data = JSON.parse(cfg.textContent);
-      var strings = JSON.parse(document.getElementById("__config_en").textContent);
-      for (var k in strings) data.translations[k] = strings[k];
-      cfg.textContent = JSON.stringify(data);
-    })();
-  </script>
 {% endblock %}

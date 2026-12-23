@@ -2,6 +2,7 @@ site_name: Cooking & Baking Recipes | Receitas de Culinária
 site_url: https://recipes.sousaca.com
 theme:
   name: material
+  variant: classic # Zensical's Material look; the custom CSS targets it
   custom_dir: overrides
   language: pt
   font: false # system font stack (SF on Apple devices), set in extra.css
@@ -30,14 +31,12 @@ theme:
         name: Modo escuro
   features:
     - search.highlight
-hooks:
-  - hooks/recipes.py
 plugins:
-  - search:
-      lang: [pt, en]
-  - exclude-search:
-      exclude:
-        - templates/template_v1.md
+  - search
+  # Homepage cards come from macros/recipes.py (only pages with render_macros)
+  - macros:
+      module_name: macros/recipes
+      render_by_default: false
 extra_css:
   - stylesheets/extra.css
   - stylesheets/home.css
@@ -49,3 +48,18 @@ extra:
   site_names:
     pt: Receitas de Culinária
     en: Cooking & Baking Recipes
+  # Recipe categories by front matter tag, in display order. Used by the
+  # homepage (macros/recipes.py) and recipe pages (overrides/main.html).
+  categories:
+    bolos: { label: Bolos, label_en: Cakes, icon: material/cake-variant }
+    tartes: { label: Tartes, label_en: Tarts, icon: material/chart-pie }
+    pudins: { label: Pudins e outros, label_en: Puddings & more, icon: material/cupcake }
+    doces: { label: Doces, label_en: Sweets, icon: material/candy }
+    aperitivos: { label: Aperitivos, label_en: Appetizers, icon: material/cheese }
+    sopa: { label: Sopas, label_en: Soups, icon: material/bowl-mix }
+    carne: { label: Carne, label_en: Meat, icon: material/food-steak }
+    galinha: { label: Galinha, label_en: Chicken, icon: material/food-drumstick }
+    peixe: { label: Peixe, label_en: Fish, icon: material/fish }
+    molhos: { label: Molhos, label_en: Sauces, icon: material/bottle-tonic }
+    acompanhamentos: { label: Acompanhamentos, label_en: Sides, icon: material/rice }
+    outras: { label: Outras, label_en: Other, icon: material/silverware-fork-knife }
