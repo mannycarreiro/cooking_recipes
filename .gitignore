@@ -4,3 +4,4 @@ mkdocs/lib/**
 mkdocs/share/**
 .DS_Store
 __pycache__/
+.venv/
