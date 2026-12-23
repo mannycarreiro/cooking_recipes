@@ -9,7 +9,8 @@ COPY mkdocs.yml ./
 COPY docs docs
 COPY hooks hooks
 COPY overrides overrides
-RUN mkdocs build
+# Hide Material's end-of-life notice (Zensical migration: zensical branch)
+RUN NO_MKDOCS_2_WARNING=1 mkdocs build
 
 FROM nginx:stable
 RUN rm -rf /etc/localtime && \
