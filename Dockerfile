@@ -1,13 +1,15 @@
-FROM python:3 as build
-WORKDIR /usr/src/mkdocs/docs
-COPY docs mkdocs.yml ./
-RUN pip install mkdocs \
-mkdocs-exclude-search \
-mkdocs-material-extensions \
-mkdocs-material && \
-mv mkdocs.yml ../ && \
-cd ../ && \
-mkdocs build
+FROM python:3-slim AS build
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+WORKDIR /usr/src/mkdocs
+# Install first so this layer stays cached until requirements.txt changes
+COPY requirements.txt ./
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv pip install --system -r requirements.txt
+COPY mkdocs.yml ./
+COPY docs docs
+COPY hooks hooks
+COPY overrides overrides
+RUN mkdocs build
 
 FROM nginx:stable
 RUN rm -rf /etc/localtime && \
