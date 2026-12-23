@@ -95,6 +95,15 @@ body { -webkit-font-smoothing: antialiased; }
   box-shadow: none;
   transition: box-shadow 250ms ease;
 }
+/* backdrop-filter (and view-transition-name) make the header the containing
+   block for fixed descendants, which squeezes Material's full-screen mobile
+   search panel into the header bar and hides the results. Drop both while
+   search is open: the panel covers the page then, so nothing is lost. */
+[data-md-toggle="search"]:checked ~ .md-header {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  view-transition-name: none;
+}
 /* Scroll edge: hairline appears only once content scrolls under the bar */
 .md-header--shadow { box-shadow: 0 0.5px 0 var(--hairline); }
 .md-header__title { font-weight: 600; letter-spacing: -0.01em; }
