@@ -5,3 +5,4 @@ mkdocs/share/**
 .DS_Store
 __pycache__/
 .venv/
+site/
