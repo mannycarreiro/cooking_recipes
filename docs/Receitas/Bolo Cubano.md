@@ -5,6 +5,8 @@ tags:
 
 # Bolo Cubano
 
+![Bolo Cubano](./images/BoloCubano_pic.webp)
+
 ## Ingredientes
 
 ### Calda de Caramelo
