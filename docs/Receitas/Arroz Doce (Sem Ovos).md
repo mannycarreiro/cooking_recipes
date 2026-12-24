@@ -5,6 +5,8 @@ tags:
 
 # Arroz Doce (Sem Ovos)
 
+![Arroz Doce](./images/ArrozDoce_pic.jpg)
+
 > Receita de Leonor Santos [Sabor dos Açores](https://www.youtube.com/watch?v=YnOsqKmRWqE) 📽️ 10:37
 
 ## Ingredientes
@@ -26,3 +28,5 @@ tags:
 * Com o arroz já cozido, apagar o lume e juntar o pacote Jello de Limão, mexendo muito rápido até ficar tudo evolvido
 * Por o arroz num pirex e deixar arrefecer,
 * Polvilhar com canela
+
+*Foto ilustrativa: [Arroz doce](https://commons.wikimedia.org/wiki/File:Arroz_doce_-_Jul_2008.jpg), Therese C, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), redimensionada.*
