@@ -16,10 +16,18 @@ tags:
 ### Bolo
 
 * 500 gr de Açúcar
-* 500 de Farinha com fermento
+* 500 gr de Farinha com fermento
 * 6 Ovos
-* 1 pacote de manteiga (250 gr)
+* 1 pacote (250 gr) de manteiga
 * 50 gr de Coco
+
+### Cobertura de Caramelo
+
+* 100 gr de Açúcar
+* 50 gr de manteiga ou margarina com sal
+* 1 pacote (200 ml) de natas
+* 1 Lata de Leite Condensado
+
 
 ## Preparação
 
@@ -36,3 +44,14 @@ tags:
 * Envolver as claras com o bolo
 
 Vai ao forno mais ou menos um hora a 180 graus (356 graus F).
+
+### Cobertura de Caramelo
+* Coloque o açúcar em uma panela em fogo baixo. Espalhe o açúcar e deixe começar a derreter.
+* Mexa lentamente, puxando as bordas que já estão derretendo, até o açúcar ficar completamente dissolvido e dourado.
+* Adicione a manteiga ou margarina com sal, mexendo até derreter completamente. Tenha cuidado com respingos.
+* Acrescente o creme de leite aos poucos, misturando até dissolver os pedacinhos de caramelo. 
+* Em seguida, adicione o leite condensado aos poucos, mexendo constantemente.
+* Continue mexendo em fogo baixo até o caramelo engrossar. O ponto ideal é quando, ao pegar com a colher, ele cai em pequenos blocos.
+* Desligue o fogo e mexa por mais 1 minuto para dar brilho ao caramelo.
+* Transfira para um recipiente, cubra com plástico filme e deixe esfriar em temperatura ambiente por 2 a 3 horas.
+* Após esfriar, o caramelo está pronto para ser usado, podendo ser aromatizado com nozes, amendoim ou coco ralado, se desejar.
